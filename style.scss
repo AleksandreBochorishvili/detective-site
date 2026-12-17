@@ -1,0 +1,281 @@
+$bg: #0b0e13;
+$surface: #151a22;
+$surface-light: #1d2530;
+$gold: #c6a15b;
+$white: #f1f1ed;
+$gray: #929ba8;
+$red: #a83232;
+$border: #303946;
+$font: Arial, sans-serif;
+
+$theme: dark;
+
+@mixin flex($justify: center, $align: center, $gap: 15px) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+
+@mixin section-style($padding: 80px 8%) {
+  padding: $padding;
+  background: $bg;
+}
+
+@mixin button-style($color: $gold) {
+  display: inline-block;
+  padding: 13px 25px;
+  background: $color;
+  color: $bg;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+%card {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@if $theme == dark {
+  body {
+    background: $bg;
+    color: $white;
+  }
+} @else {
+  body {
+    background: #f5f5f5;
+    color: #222;
+  }
+}
+
+body {
+  font-family: $font;
+  line-height: 1.7;
+}
+header {
+  @include flex(space-between, center);
+  padding: 20px 8%;
+  background: $surface;
+  border-bottom: 1px solid $border;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  .logo {
+    color: $gold;
+    font-size: 22px;
+    font-weight: bold;
+  }
+  nav {
+    @include flex(center, center, 25px);
+    a {
+      color: $gray;
+      text-decoration: none;
+    }
+  }
+}
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 110px 8%;
+  background: linear-gradient(120deg, #0b0e13 50%, #202833);
+  .tag {
+    color: $gold;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 52px;
+    max-width: 800px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    span {
+      display: block;
+      color: $gold;
+    }
+  }
+  p {
+    max-width: 750px;
+    color: $gray;
+    margin-bottom: 30px;
+  }
+  .btn {
+    @include button-style;
+  }
+}
+section {
+  @include section-style;
+  &:nth-of-type(even) {
+    background: #10151c;
+  }
+}
+.section-title {
+  color: $gold;
+  font-size: 30px;
+  margin-bottom: 10px;
+  border-left: 4px solid $gold;
+  padding-left: 15px;
+}
+.section-description {
+  color: $gray;
+  margin-bottom: 35px;
+}
+.case-box {
+  @extend %card;
+  padding: 30px;
+  color: $gray;
+  border-left: 4px solid $gold;
+}
+.case-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+  .info-item {
+    @extend %card;
+    padding: 20px;
+    color: $gray;
+    strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+  }
+}
+.suspects {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.suspect-card {
+  @extend %card;
+  overflow: hidden;
+  img {
+    width: 100%;
+    height: 250px;
+  }
+}
+.suspect-content {
+  padding: 20px;
+  h3 {
+    color: $gold;
+    margin-bottom: 10px;
+    font-size: 19px;
+  }
+  .role {
+    color: $gold;
+    font-size: 12px;
+    margin-bottom: 15px;
+  }
+  p {
+    color: $gray;
+    font-size: 14px;
+  }
+}
+.evidence-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.evidence {
+  @extend %card;
+  padding: 25px;
+  .evidence-number {
+    color: $red;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+  }
+  h3 {
+    color: $gold;
+    margin-bottom: 12px;
+  }
+  p {
+    color: $gray;
+    font-size: 14px;
+  }
+}
+.timeline-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: $surface;
+  min-width: 600px;
+  th {
+    background: $gold;
+    color: $bg;
+    padding: 17px;
+    text-align: left;
+  }
+  td {
+    padding: 17px;
+    border-bottom: 1px solid $border;
+    color: $gray;
+  }
+}
+.form-box {
+  @extend %card;
+  max-width: 700px;
+  padding: 35px;
+  margin: auto;
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  label {
+    color: $gold;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 14px;
+    background: $bg;
+    border: 1px solid $border;
+    border-radius: 5px;
+    color: $white;
+    outline: none;
+  }
+  textarea {
+    min-height: 130px;
+  }
+  button {
+    @include button-style;
+    margin-top: 15px;
+    font-size: 15px;
+  }
+}
+footer {
+  padding: 45px 8%;
+  text-align: center;
+  background: $surface;
+  border-top: 1px solid $border;
+  h3 {
+    color: $white;
+    letter-spacing: 3px;
+    span {
+      color: $gold;
+    }
+  }
+  p {
+    color: $gray;
+    font-size: 13px;
+    margin-top: 12px;
+  }
+}

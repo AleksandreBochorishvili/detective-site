@@ -1,0 +1,272 @@
+.form-box, .evidence, .suspect-card, .case-info .info-item, .case-box {
+  background: #151a22;
+  border: 1px solid #303946;
+  border-radius: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b0e13;
+  color: #f1f1ed;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 8%;
+  background: #151a22;
+  border-bottom: 1px solid #303946;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+header .logo {
+  color: #c6a15b;
+  font-size: 22px;
+  font-weight: bold;
+}
+header nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+header nav a {
+  color: #929ba8;
+  text-decoration: none;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 110px 8%;
+  background: linear-gradient(120deg, #0b0e13 50%, #202833);
+}
+.hero .tag {
+  color: #c6a15b;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: 52px;
+  max-width: 800px;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+.hero h1 span {
+  display: block;
+  color: #c6a15b;
+}
+.hero p {
+  max-width: 750px;
+  color: #929ba8;
+  margin-bottom: 30px;
+}
+.hero .btn {
+  display: inline-block;
+  padding: 13px 25px;
+  background: #c6a15b;
+  color: #0b0e13;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+section {
+  padding: 80px 8%;
+  background: #0b0e13;
+}
+section:nth-of-type(even) {
+  background: #10151c;
+}
+
+.section-title {
+  color: #c6a15b;
+  font-size: 30px;
+  margin-bottom: 10px;
+  border-left: 4px solid #c6a15b;
+  padding-left: 15px;
+}
+
+.section-description {
+  color: #929ba8;
+  margin-bottom: 35px;
+}
+
+.case-box {
+  padding: 30px;
+  color: #929ba8;
+  border-left: 4px solid #c6a15b;
+}
+
+.case-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+.case-info .info-item {
+  padding: 20px;
+  color: #929ba8;
+}
+.case-info .info-item strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.suspects {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.suspect-card {
+  overflow: hidden;
+}
+.suspect-card img {
+  width: 100%;
+  height: 250px;
+}
+
+.suspect-content {
+  padding: 20px;
+}
+.suspect-content h3 {
+  color: #c6a15b;
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+.suspect-content .role {
+  color: #c6a15b;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+.suspect-content p {
+  color: #929ba8;
+  font-size: 14px;
+}
+
+.evidence-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.evidence {
+  padding: 25px;
+}
+.evidence .evidence-number {
+  color: #a83232;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+.evidence h3 {
+  color: #c6a15b;
+  margin-bottom: 12px;
+}
+.evidence p {
+  color: #929ba8;
+  font-size: 14px;
+}
+
+.timeline-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #151a22;
+  min-width: 600px;
+}
+table th {
+  background: #c6a15b;
+  color: #0b0e13;
+  padding: 17px;
+  text-align: left;
+}
+table td {
+  padding: 17px;
+  border-bottom: 1px solid #303946;
+  color: #929ba8;
+}
+
+.form-box {
+  max-width: 700px;
+  padding: 35px;
+  margin: auto;
+}
+.form-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.form-box label {
+  color: #c6a15b;
+  font-weight: bold;
+  margin-top: 10px;
+}
+.form-box input,
+.form-box select,
+.form-box textarea {
+  width: 100%;
+  padding: 14px;
+  background: #0b0e13;
+  border: 1px solid #303946;
+  border-radius: 5px;
+  color: #f1f1ed;
+  outline: none;
+}
+.form-box textarea {
+  min-height: 130px;
+}
+.form-box button {
+  display: inline-block;
+  padding: 13px 25px;
+  background: #c6a15b;
+  color: #0b0e13;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+footer {
+  padding: 45px 8%;
+  text-align: center;
+  background: #151a22;
+  border-top: 1px solid #303946;
+}
+footer h3 {
+  color: #f1f1ed;
+  letter-spacing: 3px;
+}
+footer h3 span {
+  color: #c6a15b;
+}
+footer p {
+  color: #929ba8;
+  font-size: 13px;
+  margin-top: 12px;
+}/*# sourceMappingURL=style.css.map */
